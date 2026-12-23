@@ -64,7 +64,7 @@ x3min = -1.0
 x3max = 1.0
 ~~~
 
-creates a refined region with a resolution $h = (2048/128)\cdot 2^{-11} = 0.0078125$ covering at least a region of extent $\pm 1$ around the location of the first black hole. This corresponds to ${\sim}32$ points across the coordinate radius of the relaxed puncture. Note that, because `AthenaK` uses block-based AMR and enforces a maximum of 2:1 refinement between neighboring mesh blocks, the initial grid is composed of multiple nested refined regions. An outline of the grid in the vicinity of the punctures, obtained with [plot_mesh.py](https://github.com/IAS-Astrophysics/athenak/blob/main/vis/python/plot_mesh.py), is shown in the figure below.
+creates a refined region with a resolution $h = (4096/128)\cdot 2^{-11} = 0.015625$ covering at least a region of extent $\pm 1$ around the location of the first black hole. This corresponds to ${\sim}32$ points across the coordinate radius of the relaxed puncture. Note that, because `AthenaK` uses block-based AMR and enforces a maximum of 2:1 refinement between neighboring mesh blocks, the initial grid is composed of multiple nested refined regions. An outline of the grid in the vicinity of the punctures, obtained with [plot_mesh.py](https://github.com/IAS-Astrophysics/athenak/blob/main/vis/python/plot_mesh.py), is shown in the figure below.
 
 ![Structure of the initial grid in the inner region of the domain.](assets/amr_grid_structure.png)
 
@@ -77,7 +77,7 @@ radius_0_rad = 200.0
 radius_0_reflevel = 6
 ~~~
 
-In the previous block, `method` specifies that refinement is triggered for `MeshBlock`s in the vicinity of the punctures. Additionally, we require a resolution of at least $h = (2048/128) \cdot 2^{-6} = 0.25$ in the inner $200\, M$, so that we have enough resolution in the region where we extract the gravitational wave data. 
+In the previous block, `method` specifies that refinement is triggered for `MeshBlock`s in the vicinity of the punctures. Additionally, we require a resolution of at least $h = (4096/128) \cdot 2^{-6} = 0.5$ in the inner $200\, M$, so that we have enough resolution in the region where we extract the gravitational wave data. 
 
 The logic for tracking the punctures is specified separately, within the `z4c` block
 
@@ -165,7 +165,7 @@ batch.sub     bbh.z4c.user.hst  ENVIRONMENT  JOBID      parent       rst
 bbh.co_0.txt  bin               horizon_0    N128.err   parfile.par  waveforms
 ~~~
 
-We use the script [tarsegment.sh](scripts/waveforms//tarsegment.sh) to create separate tar archives of the restart files, 2D/3D binary outputs, etc., which typically have different lifetimes.
+We use the script [tarsegment.sh](scripts/workflow/tarsegment.sh) to create separate tar archives of the restart files, 2D/3D binary outputs, etc., which typically have different lifetimes.
 
 To analyze the data, we use the utility [collate.py](scripts/workflow//collate.py) to merge time series from different segments. For example,
 

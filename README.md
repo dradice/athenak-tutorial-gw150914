@@ -444,6 +444,8 @@ This is how the CCE waveform looks like
 
 We provide a script to convert the CCE data to SpEC waveform data format: [super_rest.py](scripts/cce/super_rest.py). The `scri` package also includes utilities to compute the radiated energy and momentum from the binary, which are demonstrated in [energetics.py](scripts/cce/energetics.py).
 
+The script [make_release.py](scripts/cce/make_release.py) packages the output of `super_rest.py` into the files described in [Waveform Data](#waveform-data).
+
 #### Debugging Tools
 
 Use the [debug_athk_to_spectre.py](scripts/cce/debug_athk_to_spectre.py) script to analyze and debug the output of [athk_to_spectre.py](scripts/cce/athk_to_spectre.py). You can inspect specific spherical harmonic modes over time, or examine convergence and derivatives.
@@ -456,3 +458,19 @@ $ scripts/cce/debug_athk_to_spectre.py -debug plot_simple \
   -fpath [/path/to/CceRXXXX.h5] \
   -field_name "gxx" -field_mode "Re(2,2)"
 ```
+
+## Waveform Data
+
+The CCE waveforms from our simulations of GW150914 ([Radice et al. 2025](https://doi.org/10.1088/1361-6382/adfffa)) are available in the [data](data) folder, in HDF5 format:
+
+- [GW150914_N128_CCE_strain.h5](data/GW150914_N128_CCE_strain.h5): baseline resolution, with the setup described in this tutorial;
+- [GW150914_N192_CCE_strain.h5](data/GW150914_N192_CCE_strain.h5): higher resolution, with 192 points in each direction on the coarsest grid.
+
+The files contain the strain multipoles up to $\ell = 5$ in the superrest frame. See the [data README](data/README.md) for the file format, the conventions, and examples.
+
+## License
+
+This tutorial and its scripts are distributed under the [BSD 3-Clause License](LICENSE), with the following exceptions:
+
+- the contents of the [data](data) folder are released into the public domain under [CC0 1.0](data/LICENSE);
+- [CharacteristicExtract.yaml](scripts/cce/CharacteristicExtract.yaml) is adapted from [SpECTRE](https://github.com/sxs-collaboration/spectre), and is distributed under the MIT License.
